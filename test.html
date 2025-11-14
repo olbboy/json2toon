@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Test</title>
+</head>
+<body>
+    <div id="root">Loading...</div>
+    
+    <script type="module">
+        console.log('Script executing...');
+        
+        try {
+            // Test 1: Basic import
+            console.log('Testing basic imports...');
+            const { createRoot } = await import('react-dom/client');
+            const React = await import('react');
+            console.log('React imports successful!');
+            
+            // Test 2: Service imports
+            console.log('Testing service imports...');
+            const { ToonConverter } = await import('./src/services/toonConverter.ts');
+            console.log('ToonConverter import successful!');
+            
+            const { JsonValidator } = await import('./src/services/jsonValidator.ts');
+            console.log('JsonValidator import successful!');
+            
+            const { TokenizerService } = await import('./src/services/tokenizer.ts');
+            console.log('TokenizerService import successful!');
+            
+            // Test 3: Types import
+            console.log('Testing types import...');
+            const types = await import('./src/types/index.ts');
+            console.log('Types import successful!');
+            
+            // Test 4: Utils import
+            console.log('Testing utils import...');
+            const utils = await import('./src/utils/calculations.ts');
+            console.log('Utils import successful!');
+            
+            // Test 5: Hook import
+            console.log('Testing hook import...');
+            const { useConverter } = await import('./src/hooks/useConverter.ts');
+            console.log('Hook import successful!');
+            
+            // Test 6: Component imports
+            console.log('Testing component imports...');
+            const App = await import('./src/App.tsx');
+            console.log('App component import successful!');
+            
+            // Create simple test component
+            const TestComponent = () => {
+                return React.createElement('div', {}, 'All imports successful! React is working.');
+            };
+            
+            const root = createRoot(document.getElementById('root'));
+            root.render(React.createElement(TestComponent));
+            
+        } catch (error) {
+            console.error('Import failed:', error);
+            document.getElementById('root').innerHTML = `<div style="color: red; padding: 20px;">
+                <h2>Import Error Found!</h2>
+                <pre>${error.message}</pre>
+                <pre>${error.stack}</pre>
+            </div>`;
+        }
+    </script>
+</body>
+</html>
